@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinVar Variant Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h2>Welcome to GeneScope</h2>
+    </header>
+
+    <p class="instructions">
+        Search Below and once you're done click the search button.
+    </p>
+
+    <form id="searchForm">
+        <div class="search-fields">
+
+            <div class="field">
+                <label for="gene">Enter Gene:</label>
+                <input type="text" id="gene" list="genes" required
+                       placeholder="Search gene">
+                <datalist id="genes">
+                    <option value="BRCA1">
+                    <option value="BRCA2">
+
+                </datalist>
+            </div>
+
+            <div class="field">
+                <label for="variant">Variant / DNA Change</label>
+                <input type="text" id="variant">
+            </div>
+
+            <div class="field">
+                <label for="classification">Classification</label>
+                <input type="text" id="classification"
+                    name="classification"
+                    placeholder="Enter classification">
+            </div>
+
+            <div class="field">
+                <label for="lab">Lab</label>
+                <input type="text" id="lab">
+            </div>
+
+            <div class="field">
+                <label for="year">Year</label>
+                <input type="text" id="year"
+                    name="year"
+                    placeholder="Enter year"
+                    inputmode="numeric"
+                    maxlength="4"
+                    pattern="[0-9]{4}"
+                    title="Enter a 4-digit year">
+            </div>
+        </div>
+
+        <button type="submit">Search</button>
+    </form>
+
+    <p id="message" role="status"></p>
+
+    <section class="about">
+        <h3>Attribution</h3>
+        <p>
+            <strong>Data Source:</strong> ClinVar.
+        </p>
+        <p>
+            <strong>Developed by:</strong> Blue Team,
+            CSCI 495, Charleston Southern University, 2026.
+        </p>
+    </section>
+
+    <section class="results-section" id="resultsSection" hidden>
+        <h3>Search Results</h3>
+
+        <button type="button" id="exportBtn">Download Results</button>
+
+        <div class="table-wrapper">
+            <table id="resultsTable">
+                <thead>
+                    <tr>
+                        <th>Gene</th>
+                        <th>Variant</th>
+                        <th>Classification</th>
+                        <th>Lab</th>
+                        <th>Year</th>
+                    </tr>
+                </thead>
+                <tbody id="resultsBody"></tbody>
+            </table>
+        </div>
+
+        <button type="button" id="exportBtn">Download Results</button>
+    </section>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

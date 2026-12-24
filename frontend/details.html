@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClinVar Variant Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h2>Variant Details</h2>
+        </header>
+
+        <p>
+            <a href="javascript:history.back()"> Back to Search</a>
+        </p>
+
+        <section>
+            <h3>Variant Information</h3>
+
+            <table>
+                <tr>
+                    <th>Gene Symbol</th>
+                    <td>{{ details.GeneSymbol }}</td>
+                </tr>
+
+                <tr>
+                    <th>Variation ID</th>
+                    <td>{{ details.VariationID }}</td>
+                </tr>
+
+                <tr>
+                    <th>Variant Name</th>
+                    <td>{{ details.VariantName }}</td>
+                </tr>
+
+                <tr>
+                    <th>Variant Type</th>
+                    <td>{{ details.VariantType }}</td>
+                </tr>
+            </table>
+
+        </section>
+
+        <section>
+            <h3>Classification Information</h3>
+
+            <table>
+                <tr>
+                    <th>SCV</th>
+                    <td>{{ details.SCV }}</td>
+                </tr>
+
+                <tr>
+                    <th>Classification</th>
+                    <td>{{ details.Classification }}</td>
+                </tr>
+
+                <tr>
+                    <th>Lab</th>
+                    <td> {{ details.Lab }}</td>
+                </tr>
+
+                <tr>
+                    <th>Date Last Evaluated</th>
+                    <td>{{ details.DateLastEvaluated }}</td>
+                </tr>
+
+                <tr>
+                    <th>Reviw Status</th>
+                    <td>{{ details.ReviewStatus }}</td>
+                </tr>
+
+                <tr>
+                    <th>Collection Method</th>
+                    <td>{{ details.CollectionMethod }}</td>
+                </tr>
+
+            </table>
+        </section>
+
+        <section>
+            <h3>Phenotype Information</h3>
+
+            <table>
+                <tr>
+                    <th>Submitted Phenotype</th>
+                    <td>{{ details.SubmittedPhenotypeInfo }}</td>
+                </tr>
+
+                <tr>
+                    <th>Reported Phenotype</th>
+                    <td>{{ details.ReportedPhenotypeInfo }}</td>
+                </tr>
+            </table>
+        </section>
+
+        <section>
+            <h3>Assembly Information</h3>
+
+            {% for assembly in details.assemblies %}
+
+            <table>
+                <tr>
+                    <th>Assembly</th>
+                    <td>{{ assembly.Assembly }}</td>
+                </tr>
+
+                <tr>
+                    <th>Chromosome</th>
+                    <td>{{ assembly.Chromosome }}</td>
+                </tr>
+
+                <tr>
+                    <th>Start Position</th>
+                    <td>{{ assembly.StartPos }}</td>
+                </tr>
+
+                <tr>
+                    <th>Stop Position</th>
+                    <td>{{ assembly.StopPos }}</td>
+                </tr>
+            </table>
+            <br>
+            {% endfor %}
+        </section>
+
+        <section>
+            <h3>Download</h3>
+            <a class="download-btn" href="/details-export/{{ details.SCV }}">
+                Download Pipe-Separated File
+            </a>
+        </section>
+    </div>
+
+</body>
+</html>
+

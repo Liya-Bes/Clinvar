@@ -1,0 +1,183 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: white;
+    font-family: Arial, sans-serif;
+}
+
+.container {
+    width: 90%;
+    min-height: 90vh;
+    margin: 24px auto;
+    background-color: #82919a;
+    border-top: 2px solid #344d5a;
+}
+
+header {
+    background-color: #4389bd;
+    text-align: center;
+    padding: 5px;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 14px;
+}
+
+.instructions {
+    text-align: center;
+    font-size: 12px;
+    margin: 8px 0;
+}
+
+.search-fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 0 8px;
+}
+
+.field {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.field label {
+    font-size: 12px;
+}
+
+.field input,
+.field select {
+    background-color: #a5b9c8;
+    border: none;
+    padding: 5px;
+    height: 26px;
+    width: 135px;
+}
+
+form {
+    text-align: center;
+}
+
+button {
+    background-color: #8bbdff;
+    border: none;
+    border-radius: 3px;
+    padding: 5px 24px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #6ba9fa;
+}
+
+.about {
+    width: 86%;
+    margin: 20px auto;
+    color: white;
+    font-size: 12px;
+}
+
+.about h3,
+.results-section h3 {
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.about p {
+    line-height: 1.5;
+}
+
+.details-btn
+{
+    margin-left: 10px;
+    font-size: 10px;
+    padding: 2px 6px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+#message {
+    text-align: center;
+    font-size: 12px;
+    padding: 5px;
+}
+
+.results-section {
+    width: 90%;
+    margin: 25px auto;
+    text-align: center;
+    color: white;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    color: black;
+    font-size: 12px;
+}
+
+th, td {
+    border: 1px solid #aaa;
+    padding: 9px;
+    text-align: left;
+}
+
+th {
+    background-color: #4389bd;
+    color: white;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 700px) {
+    .container {
+        width: 95%;
+    }
+
+    .field {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .field input,
+    .field select {
+        width: 55%;
+    }
+}
+
+table {
+    width: 100%;
+    table-layout: fixed;
+}
+
+th{
+    width: 250;
+    background-color: #4389bd;
+    color: white;
+}
+
+section h3{
+    text-align: center;
+}
+
+#exportBtn {
+    display: block;
+    margin: 10px auto 15px;
+}
